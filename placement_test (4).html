@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Placement Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --gold: #f59e0b;
+    --gold-light: #fef3c7;
+    --green: #059669;
+    --green-light: #d1fae5;
+    --red: #dc2626;
+    --bg: #f8f7f4;
+    --white: #ffffff;
+    --grey: #6b7280;
+    --border: #e5e7eb;
+    --text: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 48px 24px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(245,158,11,0.12);
+  }
+  .hero-label {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* STUDENT INFO */
+  .info-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .info-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 180px;
+    max-width: 260px;
+  }
+  .info-field label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+  .info-field input {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .info-field input:focus { border-color: var(--blue); background: var(--white); }
+
+  /* PROGRESS */
+  .progress-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .progress-bar-bg {
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--grey);
+    margin-top: 6px;
+  }
+
+  /* SECTIONS */
+  .test-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--white);
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 1px;
+  }
+
+  .section-body { padding: 24px; }
+
+  /* QUESTIONS */
+  .question {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .question:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .q-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+  .q-text strong { color: var(--navy); }
+
+  /* MULTIPLE CHOICE */
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+  }
+  .choice:hover { border-color: var(--blue); background: var(--blue-light); }
+  .choice input[type="radio"] { accent-color: var(--blue); width: 16px; height: 16px; flex-shrink: 0; }
+  .choice.selected { border-color: var(--blue); background: var(--blue-light); }
+
+  /* FILL IN THE BLANK */
+  .blank-input {
+    border: none;
+    border-bottom: 2px solid var(--navy);
+    background: transparent;
+    padding: 3px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--navy);
+    font-weight: 500;
+    width: 140px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .blank-input:focus { border-color: var(--blue); }
+
+  /* VOCABULARY MATCHING */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-word {
+    padding: 10px 14px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .match-select {
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .match-select:focus { border-color: var(--blue); }
+
+  /* READING */
+  .reading-text {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: var(--navy);
+  }
+
+  /* WRITING */
+  .writing-prompt {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    color: #065f46;
+    font-style: italic;
+  }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: var(--blue); }
+  .word-count { font-size: 12px; color: var(--grey); text-align: right; margin-top: 6px; }
+
+  /* SUBMIT */
+  .submit-section {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .submit-section p {
+    color: var(--grey);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+    text-decoration: none;
+  }
+  .btn-submit:hover {
+    background: #1db954;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37,211,102,0.45);
+  }
+  .btn-submit svg { flex-shrink: 0; }
+
+  .required-note {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 10px;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .match-grid { grid-template-columns: 1fr; }
+    .section-header { padding: 16px; }
+    .section-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Placement Test</div>
+  <h1>English Level Assessment</h1>
+  <p>Answer all sections as best you can. There are no wrong answers — this helps your teacher plan the perfect course for you.</p>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="info-bar">
+  <div class="info-field">
+    <label>Full Name</label>
+    <input type="text" id="student-name" placeholder="Your name">
+  </div>
+  <div class="info-field">
+    <label>Age</label>
+    <input type="number" id="student-age" placeholder="Your age" min="5" max="99">
+  </div>
+  <div class="info-field">
+    <label>Why do you want to learn English?</label>
+    <input type="text" id="student-goal" placeholder="Work, travel, hobby...">
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  <div class="progress-label">
+    <span>Your progress</span>
+    <span id="progress-text">0%</span>
+  </div>
+</div>
+
+<div class="test-wrap">
+
+  <!-- SECTION 1: GRAMMAR -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Grammar</div>
+        <div class="section-subtitle">Choose the correct option</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-label">Question 1</div>
+        <div class="q-text">She _____ to the gym every morning.</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g1" value="go"> go</label>
+          <label class="choice"><input type="radio" name="g1" value="goes"> goes</label>
+          <label class="choice"><input type="radio" name="g1" value="is going"> is going</label>
+          <label class="choice"><input type="radio" name="g1" value="went"> went</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 2</div>
+        <div class="q-text">I _____ dinner when you called me.</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g2" value="cook"> cook</label>
+          <label class="choice"><input type="radio" name="g2" value="was cooking"> was cooking</label>
+          <label class="choice"><input type="radio" name="g2" value="cooked"> cooked</label>
+          <label class="choice"><input type="radio" name="g2" value="have cooked"> have cooked</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 3</div>
+        <div class="q-text">Have you ever _____ to Japan?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g3" value="go"> go</label>
+          <label class="choice"><input type="radio" name="g3" value="went"> went</label>
+          <label class="choice"><input type="radio" name="g3" value="been"> been</label>
+          <label class="choice"><input type="radio" name="g3" value="gone"> gone</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 4</div>
+        <div class="q-text">If I _____ more money, I would travel the world.</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g4" value="have"> have</label>
+          <label class="choice"><input type="radio" name="g4" value="had"> had</label>
+          <label class="choice"><input type="radio" name="g4" value="would have"> would have</label>
+          <label class="choice"><input type="radio" name="g4" value="has"> has</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 5</div>
+        <div class="q-text">The report _____ by the manager last Friday.</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g5" value="wrote"> wrote</label>
+          <label class="choice"><input type="radio" name="g5" value="was written"> was written</label>
+          <label class="choice"><input type="radio" name="g5" value="has written"> has written</label>
+          <label class="choice"><input type="radio" name="g5" value="is writing"> is writing</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 6</div>
+        <div class="q-text">She said she _____ call me the next day.</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="g6" value="will"> will</label>
+          <label class="choice"><input type="radio" name="g6" value="would"> would</label>
+          <label class="choice"><input type="radio" name="g6" value="can"> can</label>
+          <label class="choice"><input type="radio" name="g6" value="shall"> shall</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: FILL IN THE BLANK -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Grammar — Fill in the blank</div>
+        <div class="section-subtitle">Complete with the correct form of the verb in brackets</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-label">Question 7</div>
+        <div class="q-text">They _____ (not / finish) the project yet.</div>
+        <input class="blank-input" type="text" id="f1" placeholder="your answer">
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 8</div>
+        <div class="q-text">By the time we arrived, the show _____ (already / start).</div>
+        <input class="blank-input" type="text" id="f2" placeholder="your answer">
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 9</div>
+        <div class="q-text">By the time she was 30, she _____ (live) in four different cities.</div>
+        <input class="blank-input" type="text" id="f3" placeholder="your answer">
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 10</div>
+        <div class="q-text">I wish I _____ (know) about this earlier!</div>
+        <input class="blank-input" type="text" id="f4" placeholder="your answer">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: VOCABULARY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Vocabulary</div>
+        <div class="section-subtitle">Match each word to its meaning</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-text" style="margin-bottom:16px;">Match the words on the left with their correct definition on the right.</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">ambitious</div>
+            <select class="match-select" id="v1">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">exhausted</div>
+            <select class="match-select" id="v2">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">straightforward</div>
+            <select class="match-select" id="v3">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">simultaneous</div>
+            <select class="match-select" id="v4">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">dishonest</div>
+            <select class="match-select" id="v5">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;">
+            <div class="match-word">thorough</div>
+            <select class="match-select" id="v6">
+              <option value="">— select —</option>
+              <option>having a strong desire to succeed</option>
+              <option>feeling tired and without energy</option>
+              <option>easy to understand</option>
+              <option>happening at the same time</option>
+              <option>not telling the truth</option>
+              <option>careful and paying attention to detail</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 11–13 — Choose the right word</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+
+          <div>
+            <div class="q-text">She was very <strong>___</strong> when she heard the good news. (happy / excited / nervous)</div>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="v7" value="happy"> happy</label>
+              <label class="choice"><input type="radio" name="v7" value="excited"> excited</label>
+              <label class="choice"><input type="radio" name="v7" value="nervous"> nervous</label>
+            </div>
+          </div>
+
+          <div>
+            <div class="q-text">She spoke in a very <strong>___</strong> way — nobody understood her. What word fits best?</div>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="v8" value="confusing"> confusing</label>
+              <label class="choice"><input type="radio" name="v8" value="clear"> clear</label>
+              <label class="choice"><input type="radio" name="v8" value="polite"> polite</label>
+              <label class="choice"><input type="radio" name="v8" value="loud"> loud</label>
+            </div>
+          </div>
+
+          <div>
+            <div class="q-text">The opposite of <strong>succeed</strong> is ___.</div>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="v9" value="fail"> fail</label>
+              <label class="choice"><input type="radio" name="v9" value="stop"> stop</label>
+              <label class="choice"><input type="radio" name="v9" value="lose"> lose</label>
+              <label class="choice"><input type="radio" name="v9" value="quit"> quit</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 4: READING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Reading Comprehension</div>
+        <div class="section-subtitle">Read the text and answer the questions</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="reading-text">
+        <strong>Learning a new language</strong><br><br>
+        Learning a new language is one of the most rewarding things a person can do. It opens doors to new cultures, new friendships, and new opportunities. However, many people give up after the first few months because progress feels slow. The key is consistency — even just fifteen minutes a day can make a huge difference over time. The best learners are not necessarily the most talented ones; they are the ones who show up every day, make mistakes, and keep going.
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 14</div>
+        <div class="q-text">According to the text, why do many people give up learning a language?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="r1" value="a"> Because it is too expensive.</label>
+          <label class="choice"><input type="radio" name="r1" value="b"> Because progress feels slow.</label>
+          <label class="choice"><input type="radio" name="r1" value="c"> Because they don't have a good teacher.</label>
+          <label class="choice"><input type="radio" name="r1" value="d"> Because they are not talented enough.</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 15</div>
+        <div class="q-text">What does the text say is the most important factor for success?</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="r2" value="a"> Natural talent.</label>
+          <label class="choice"><input type="radio" name="r2" value="b"> Studying for many hours every day.</label>
+          <label class="choice"><input type="radio" name="r2" value="c"> Consistency — showing up every day.</label>
+          <label class="choice"><input type="radio" name="r2" value="d"> Having a lot of money to spend on courses.</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Question 16</div>
+        <div class="q-text">The word <strong>"rewarding"</strong> in the first sentence is closest in meaning to:</div>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="r3" value="a"> difficult</label>
+          <label class="choice"><input type="radio" name="r3" value="b"> satisfying / worth it</label>
+          <label class="choice"><input type="radio" name="r3" value="c"> expensive</label>
+          <label class="choice"><input type="radio" name="r3" value="d"> boring</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 5: WRITING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Writing</div>
+        <div class="section-subtitle">Express yourself — there are no wrong answers here</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="question">
+        <div class="q-label">Task 1 — Short answer (3–5 sentences)</div>
+        <div class="writing-prompt">Tell me about your daily routine. What do you do in the morning? What do you do after work or school?</div>
+        <textarea id="w1" placeholder="Write your answer here..." oninput="countWords(this, 'wc1')"></textarea>
+        <div class="word-count" id="wc1">0 words</div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Task 2 — Short paragraph (5–8 sentences)</div>
+        <div class="writing-prompt">Describe a place you love — it could be a city, a neighbourhood, a restaurant, anywhere. Why do you love it? What makes it special?</div>
+        <textarea id="w2" placeholder="Write your answer here..." style="min-height:150px;" oninput="countWords(this, 'wc2')"></textarea>
+        <div class="word-count" id="wc2">0 words</div>
+      </div>
+
+      <div class="question">
+        <div class="q-label">Task 3 — Opinion (optional — only if you feel confident)</div>
+        <div class="writing-prompt">Do you think social media has made communication better or worse? Give your opinion and at least one reason.</div>
+        <textarea id="w3" placeholder="Write your answer here (optional)..." style="min-height:150px;" oninput="countWords(this, 'wc3')"></textarea>
+        <div class="word-count" id="wc3">0 words</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <p>When you're done, click the button below.<br>Your answers will be sent directly to your teacher via WhatsApp.</p>
+    <a id="wa-btn" class="btn-submit" href="#" onclick="return submitTest()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.112 1.524 5.836L.057 23.885a.5.5 0 0 0 .606.617l6.218-1.632A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.956 0-3.777-.574-5.31-1.557l-.378-.234-3.913 1.027 1.046-3.817-.246-.392A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Send answers to teacher
+    </a>
+    <p class="required-note" id="required-note">⚠ Please fill in your name and answer all questions before submitting.</p>
+  </div>
+
+</div>
+
+<script>
+  // Word counter
+  function countWords(el, targetId) {
+    const words = el.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+    document.getElementById(targetId).textContent = words + ' word' + (words !== 1 ? 's' : '');
+    updateProgress();
+  }
+
+  // Progress tracking
+  function updateProgress() {
+    const radios = ['g1','g2','g3','g4','g5','g6','v7','v8','v9','r1','r2','r3'];
+    const blanks = ['f1','f2','f3','f4'];
+    const selects = ['v1','v2','v3','v4','v5','v6'];
+    const writings = ['w1','w2'];
+
+    let done = 0;
+    let total = radios.length + blanks.length + selects.length + writings.length;
+
+    radios.forEach(name => {
+      if (document.querySelector(`input[name="${name}"]:checked`)) done++;
+    });
+    blanks.forEach(id => {
+      if (document.getElementById(id)?.value.trim()) done++;
+    });
+    selects.forEach(id => {
+      if (document.getElementById(id)?.value) done++;
+    });
+    writings.forEach(id => {
+      const val = document.getElementById(id)?.value.trim();
+      if (val && val.split(/\s+/).length >= 3) done++;
+    });
+
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = pct + '%';
+  }
+
+  // Highlight selected choices
+  document.querySelectorAll('.choice input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+        r.closest('.choice').classList.remove('selected');
+      });
+      input.closest('.choice').classList.add('selected');
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('.blank-input, .match-select').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  // BUILD WHATSAPP MESSAGE
+  function submitTest() {
+    const name = document.getElementById('student-name').value.trim();
+    if (!name) {
+      document.getElementById('required-note').style.display = 'block';
+      document.getElementById('student-name').focus();
+      return false;
+    }
+    document.getElementById('required-note').style.display = 'none';
+
+    const age  = document.getElementById('student-age').value || 'not informed';
+    const goal = document.getElementById('student-goal').value || 'not informed';
+
+    const getRadio = (name) => {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '(no answer)';
+    };
+    const getVal = (id) => document.getElementById(id)?.value.trim() || '(no answer)';
+
+    const vocabAnswers = ['v1','v2','v3','v4','v5','v6'].map(id => getVal(id));
+    const pvWords = ['ambitious','exhausted','straightforward','simultaneous','dishonest','thorough'];
+
+    let msg = `📋 *PLACEMENT TEST — ${name.toUpperCase()}*\n`;
+    msg += `Age: ${age} | Goal: ${goal}\n`;
+    msg += `─────────────────────\n\n`;
+
+    msg += `*1️⃣ GRAMMAR (multiple choice)*\n`;
+    msg += `Q1 (goes): ${getRadio('g1')}\n`;
+    msg += `Q2 (was cooking): ${getRadio('g2')}\n`;
+    msg += `Q3 (been): ${getRadio('g3')}\n`;
+    msg += `Q4 (had): ${getRadio('g4')}\n`;
+    msg += `Q5 (was written): ${getRadio('g5')}\n`;
+    msg += `Q6 (would): ${getRadio('g6')}\n\n`;
+
+    msg += `*2️⃣ FILL IN THE BLANK*\n`;
+    msg += `Q7 (haven't finished): ${getVal('f1')}\n`;
+    msg += `Q8 (had already started): ${getVal('f2')}\n`;
+    msg += `Q9 (had lived / had been living): ${getVal('f3')}\n`;
+    msg += `Q10 (had known): ${getVal('f4')}\n\n`;
+
+    msg += `*3️⃣ VOCABULARY — matching*\n`;
+    msg += `[KEY: ambitious=succeed, exhausted=tired, straightforward=easy, simultaneous=same time, dishonest=not truthful, thorough=detail]\n`;
+    pvWords.forEach((word, i) => {
+      msg += `"${word}" → ${vocabAnswers[i]}\n`;
+    });
+    msg += `Q11 [diagnostic - note word chosen]: ${getRadio('v7')}\n`;
+    msg += `Q12 (confusing): ${getRadio('v8')}\n`;
+    msg += `Q13 (fail): ${getRadio('v9')}\n\n`;
+
+    msg += `*4️⃣ READING*\n`;
+    msg += `Q14 (b): ${getRadio('r1')}\n`;
+    msg += `Q15 (c): ${getRadio('r2')}\n`;
+    msg += `Q16 (b): ${getRadio('r3')}\n\n`;
+
+    msg += `*5️⃣ WRITING*\n`;
+    msg += `Task 1:\n${getVal('w1')}\n\n`;
+    msg += `Task 2:\n${getVal('w2')}\n\n`;
+    msg += `Task 3 (optional):\n${getVal('w3')}\n`;
+
+    const encoded = encodeURIComponent(msg);
+    const phone = '5518991925812';
+    const url = `https://wa.me/${phone}?text=${encoded}`;
+
+    window.open(url, '_blank');
+    return false;
+  }
+</script>
+</body>
+</html>
